@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Amma! ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Lora', serif;
+            background-color: #fff5f8;
+            color: #4a3b3c;
+            text-align: center;
+        }
+
+        header {
+            padding: 60px 20px 30px;
+            background: linear-gradient(135deg, #ffd1dc, #ffb6c1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #d81b60;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            font-style: italic;
+            color: #880e4f;
+        }
+
+        .message-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            line-height: 1.8;
+            font-size: 1.2rem;
+        }
+
+        .signatures {
+            margin-top: 30px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #d81b60;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.03);
+        }
+
+        .surprise-section {
+            margin: 60px 0 80px;
+            padding: 20px;
+        }
+
+        .btn {
+            background-color: #d81b60;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-family: 'Lora', serif;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #ad144b;
+            transform: translateY(-2px);
+        }
+
+        .hidden-surprise {
+            display: none;
+            opacity: 0;
+            margin-top: 30px;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .hidden-surprise.show {
+            display: block;
+            opacity: 1;
+            animation: popIn 0.8s ease-out forwards;
+        }
+
+        .hidden-surprise img {
+            max-width: 100%;
+            width: 500px;
+            border-radius: 15px;
+            border: 8px solid white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .surprise-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #d81b60;
+            margin-top: 20px;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        footer {
+            padding: 20px;
+            background-color: #ffb6c1;
+            color: #880e4f;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Happy Birthday, Amma!</h1>
+        <p class="subtitle">To the woman who holds our family together with love and grace.</p>
+    </header>
+
+    <div class="message-container">
+        <p>
+            <strong>Dearest Amma,</strong>
+        </p>
+        <p>
+            Happy Birthday to the most incredible Amma in the world! Your boundless love, quiet strength, and endless warmth have guided us through every step of our lives. You are the beating heart of our family, and seeing your beautiful smile is our greatest joy.
+        </p>
+        <p>
+            Thank you for every sacrifice, every laugh, and for simply being the amazing person you are. May your special day be as bright, beautiful, and wonderful as the light you bring into our lives. We love you more than words could ever express!
+        </p>
+        <div class="signatures">
+            With all our love, <br>
+            Yugu, Sneha & Vineet ❤️
+        </div>
+    </div>
+
+    <!-- Gallery of beautiful memories -->
+    <div class="gallery">
+        <img src="photo1.jpg" alt="Amma enjoying the city view from the skydeck">
+        <img src="photo2.jpg" alt="Amma looking beautiful in pink">
+        <img src="photo3.jpg" alt="Amma cutting her birthday cake">
+        <img src="photo4.jpg" alt="Amma exploring the city">
+    </div>
+
+    <!-- The Surprise Reveal -->
+    <div class="surprise-section">
+        <button class="btn" id="surpriseBtn" onclick="revealSurprise()">✨ We have a little surprise for you... Click Here! ✨</button>
+
+        <div class="hidden-surprise" id="surpriseContent">
+            <img src="surprise.jpg" alt="Amma with the baby and pumpkins">
+            <p class="surprise-text">...to the world's best Grandmother! 🥰</p>
+        </div>
+    </div>
+
+    <footer>
+        Made with ❤️ for Amma's Special Day
+    </footer>
+
+    <script>
+        function revealSurprise() {
+            var btn = document.getElementById("surpriseBtn");
+            var content = document.getElementById("surpriseContent");
+
+            // Hide the button
+            btn.style.display = "none";
+
+            // Show the surprise
+            content.classList.add("show");
+
+            // Scroll down smoothly so she sees the photo
+            setTimeout(function() {
+                content.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+    </script>
+
+</body>
+</html>
